@@ -1,7 +1,7 @@
 playwright>=1.65.2
 pytest>=9.2.0
 pytest-playwright>=0.10.0
-pytest-xdist>=3.8.0
+pytest-xdist>=3.9.0
 pytest-rerunfailures>=16.7
 pytest-html>=4.2.0
 pytest-base-url>=2.1.0
