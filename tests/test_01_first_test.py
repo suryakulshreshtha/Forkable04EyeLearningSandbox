@@ -42,7 +42,10 @@ def test_a_successful_login(page: Page, require_site) -> None:
 
     # No explicit wait for the navigation -- expect() handles it.
     expect(page.locator("#flash")).to_contain_text("You logged into a secure area!")
-    expect(page.get_by_role("heading", name="Secure Area")).to_be_visible()
+    # exact=True: a role's name matches as a case-insensitive SUBSTRING by
+    # default, and this page's subheading ("Welcome to the Secure Area...")
+    # contains it too. Two matches break Playwright's strict mode (topic 2).
+    expect(page.get_by_role("heading", name="Secure Area", exact=True)).to_be_visible()
 
 
 def test_a_failed_login(page: Page, require_site) -> None:
@@ -55,7 +58,7 @@ def test_a_failed_login(page: Page, require_site) -> None:
 
     expect(page.locator("#flash")).to_contain_text("Your password is invalid!")
     # Assert the negative too: we must NOT have got in.
-    expect(page.get_by_role("heading", name="Secure Area")).to_have_count(0)
+    expect(page.get_by_role("heading", name="Secure Area", exact=True)).to_have_count(0)
 
 
 @pytest.mark.smoke

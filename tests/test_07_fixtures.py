@@ -32,7 +32,7 @@ def logged_in_page(page: Page, require_site) -> Page:
     """Composable setup. Ask for it and you are already authenticated."""
     require_site("the-internet")
     LoginPage(page).open().login()
-    expect(page.get_by_role("heading", name="Secure Area")).to_be_visible()
+    expect(page.get_by_role("heading", name="Secure Area", exact=True)).to_be_visible()
     return page
 
 

@@ -59,7 +59,7 @@ def test_two_contexts_are_isolated(browser: Browser, require_site) -> None:
     authed, anon = authed_ctx.new_page(), anon_ctx.new_page()
 
     LoginPage(authed).open().login()
-    expect(authed.get_by_role("heading", name="Secure Area")).to_be_visible()
+    expect(authed.get_by_role("heading", name="Secure Area", exact=True)).to_be_visible()
 
     anon.goto(internet("/secure"))
     # No session in this context, so the site bounces us back.

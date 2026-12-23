@@ -47,5 +47,5 @@ class SecureAreaPage(BasePage):
 
     def __init__(self, page: Page) -> None:
         super().__init__(page)
-        self.heading: Locator = page.get_by_role("heading", name="Secure Area")
+        self.heading: Locator = page.get_by_role("heading", name="Secure Area", exact=True)
         self.logout: Locator = page.get_by_role("link", name="Logout")
